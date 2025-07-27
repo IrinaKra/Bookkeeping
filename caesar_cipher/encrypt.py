@@ -1,20 +1,13 @@
 def encrypt(message: str, shift: int) -> str:
-    lower = 'abcdefghijklmnopqrstuvwxyz'
-    upper = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
     new_message = ''
     for i in message:
-        if i in lower:
-            letter_index = lower.index(i)
-            new_index = (letter_index + shift) % len(lower)
-            new_letter = lower[new_index]
-            new_message += new_letter
-        elif i in upper:
-            letter_index = upper.index(i)
-            new_index = (letter_index + shift) % len(upper)
-            new_letter = upper[new_index]
-            new_message += new_letter   
+        if 'a' <= i <= 'z':
+            new_letter = chr((ord(i) - ord('a') + shift) % 26 + ord('a'))
+        elif 'A' <= i <= 'Z':
+            new_letter = chr((ord(i) - ord('A') + shift) % 26 + ord('A'))
         else:
-            new_message += i
+            new_letter = i
+        new_message += new_letter
     return new_message
 
 print(encrypt('The quick brown fox jumps over the lazy dog.', 1))
