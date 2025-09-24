@@ -1,0 +1,15 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# Envs
+.venv/
+venv/
+env/
+.env
+
+# OS junk
+.DS_Store
